@@ -419,3 +419,14 @@ li.archive-list-item:hover a {
   vertical-align: middle;
   opacity: .9;
 }
+
+/* 文章内的演示动图（视频形式，比 GIF 小得多也流畅得多） */
+.post-container .post-video,
+.post-video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2em auto;
+  border-radius: 4px;
+  background: #000;
+}

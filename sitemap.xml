@@ -11,7 +11,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/cn/taylor-lagrange-notes/</loc>
+    <loc>https://blog.vesperon.online/en/taylor-lagrange-notes/</loc>
     
     <lastmod>2026-12-03</lastmod>
     
@@ -20,7 +20,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/en/taylor-lagrange-notes/</loc>
+    <loc>https://blog.vesperon.online/cn/taylor-lagrange-notes/</loc>
     
     <lastmod>2026-12-03</lastmod>
     
@@ -56,7 +56,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/cn/calculus-notes/</loc>
+    <loc>https://blog.vesperon.online/en/calculus-notes/</loc>
     
     <lastmod>2026-11-26</lastmod>
     
@@ -65,7 +65,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/en/calculus-notes/</loc>
+    <loc>https://blog.vesperon.online/cn/calculus-notes/</loc>
     
     <lastmod>2026-11-26</lastmod>
     
@@ -191,7 +191,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/cn/hello-world/</loc>
+    <loc>https://blog.vesperon.online/en/hello-world/</loc>
     
     <lastmod>2026-10-25</lastmod>
     
@@ -200,7 +200,7 @@
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/en/hello-world/</loc>
+    <loc>https://blog.vesperon.online/cn/hello-world/</loc>
     
     <lastmod>2026-10-25</lastmod>
     
@@ -227,20 +227,6 @@
 
   
   <url>
-    <loc>https://blog.vesperon.online/tags/%E8%A7%82%E9%B8%9F/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.vesperon.online/tags/%E6%9D%82%E8%B0%88/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.vesperon.online/tags/AI/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -249,6 +235,20 @@
   
   <url>
     <loc>https://blog.vesperon.online/tags/%E6%95%B0%E5%AD%A6/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.vesperon.online/tags/%E8%A7%82%E9%B8%9F/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.vesperon.online/tags/%E6%9D%82%E8%B0%88/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -271,14 +271,14 @@
 
   
   <url>
-    <loc>https://blog.vesperon.online/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <loc>https://blog.vesperon.online/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blog.vesperon.online/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</loc>
+    <loc>https://blog.vesperon.online/categories/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
