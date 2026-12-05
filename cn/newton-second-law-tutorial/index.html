@@ -114,7 +114,7 @@
   <link rel="canonical" href="https://blog.vesperon.online/cn/newton-second-law-tutorial/">
   <title>
     
-      牛顿第二定律物理题简明教程（更新至第3部分 - Gathering Feathers
+      牛顿第二定律物理题简明教程（更新至第8部分 - Gathering Feathers
     
   </title>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -349,7 +349,7 @@
               <a class="tag" href="/tags/whk/" title="whk">whk</a>
               
             </div>
-            <h1>牛顿第二定律物理题简明教程（更新至第3部分</h1>
+            <h1>牛顿第二定律物理题简明教程（更新至第8部分</h1>
             <h2 class="subheading"></h2>
             <span class="meta">
               Posted by Vesperon on
@@ -361,11 +361,11 @@
             <!-- WordCount start -->
             <div class="blank_box"></div>
             <span class="meta">
-              Estimated Reading Time <span class="post-count">8</span> Minutes
+              Estimated Reading Time <span class="post-count">15</span> Minutes
             </span>
             <div class="blank_box"></div>
             <span class="meta">
-              Words <span class="post-count">1.2k</span> In Total
+              Words <span class="post-count">2.2k</span> In Total
             </span>
             <div class="blank_box"></div>
             <!-- WordCount end -->
@@ -438,9 +438,9 @@
 
         <h1>0 引言</h1>
 <p>本文在听了一周物理课后决定开写（睡得很香，介于注意到讲课时大量的符号致使容易出现，术语极大丰富，各种人话基本消灭的状态，是故圣益圣，愚益愚，又因为牛二部分的内容十分重要，同时也是很多同学开始考虑转文科的出发点，故打算写此教程，至于能否在这个周末写完，并不知道，因为<s>我其实也不会</s>需要现学现卖。<br>
-保证人话含量大于公式/符号含量。<br>
+保证人话含量大于术语含量。<br>
 保证人类贡献大于DS。<br>
-保证所有图象来自DS（何意。<br>
+保证所有动图来自DS（何意。<br>
 保证B站贡献大于物理老师（bushi</p>
 <h1>1 基本知识储备</h1>
 <h2 id="1-1-正交分解">1.1 正交分解</h2>
@@ -452,19 +452,20 @@
 <p>第二，有加速度的时候，让其中一个轴顺着加速度的方向。水平加速就横着摆，斜面上加速就沿着斜面摆。</p>
 <p>斜面的话，沿斜面摆一个轴，垂直斜面摆另一个。这样只有重力需要拆，支持力和摩擦力本来就落在轴上。</p>
 <p><strong>拆完怎么用？</strong></p>
-<p>竖直方向，把向上的力和向下的力对消，得到实际的支持力。</p>
+<p>没有竖直加速度时，竖直方向把向上的力和向下的力对消，得到实际的支持力。</p>
 <p>水平方向，把合力算出来，它等于质量$m$乘加速度$a$。</p>
 <p>例子：斜向右上方拉一个物块。</p>
 <p>拉力往上提，等于替地面分担了一部分重力，地面压得轻了，所以实际支持力是重力减去拉力竖直方向的那一部分，支持力变小。只有斜向下推，才是重力加上那一部分。</p>
 <p>支持力变小，摩擦力跟着变小，这就是斜向上拉省力的原因。</p>
 <p>求摩擦力之前先看物块动没动。没动，摩擦力由水平方向平衡决定，等于拉力水平方向的那一部分，跟支持力没关系。动了，才是摩擦系数乘实际支持力。</p>
-<h2 id="1-2-如何快速判断-MATHBLOCKh0m7y0-418-、-MATHBLOCKh0m7y0-419-、-MATHBLOCKh0m7y0-420-的使用">1.2 如何快速判断 $\sin \theta$、$\cos \theta$、$\tan \theta$ 的使用</h2>
+<h2 id="1-2-如何快速判断-MATHBLOCK6ynfzu-418-、-MATHBLOCK6ynfzu-419-、-MATHBLOCK6ynfzu-420-的使用">1.2 如何快速判断 $\sin \theta$、$\cos \theta$、$\tan \theta$ 的使用</h2>
 <p>这块看着没必要，做题时反应快慢差别很大。</p>
 <p>多数人是题做多了自然会，但有个判断法，比背结论快。</p>
 <p>主要是要判断，这个角挨着哪条边。</p>
 <p>挨着这个角的边，用余弦$\cos$。正对着这个角的边，用正弦$\sin$。斜边永远是那个合力，通常是重力，直接乘，不除。</p>
 <p>斜面按这个套。倾角 60 度，重力竖直向下，重力跟斜面法线的夹角也是 60 度。所以重力是斜边，垂直斜面那条是余弦边，沿斜面那条是正弦边。</p>
 <p>反过来，题目给的是绳子和竖直方向的夹角，重力就成了一条直角边，这时候才用除法。</p>
+<p>正切只在两条直角边之间互相换算时用。比如知道沿斜面和垂直斜面的两个分量，反求倾角，用正切，不经过斜边。</p>
 <h1>2 基本公式</h1>
 <p>$$
 F_{\text{合}}=ma
@@ -475,11 +476,90 @@ $$<br>
 <p>建轴之后先定正方向，定完全程不改。</p>
 <p>列方程时注意两个方向的区别：加速度所在的方向，合力等于质量乘加速度；垂直加速度的方向，合力等于零。</p>
 <p>由于基本都要求加速度，所以建议每道题都先把它求出来。求出来再往运动学公式里代。</p>
-<h1>4 拉力作用的最短时</h1>
+<h1>4 拉力作用的最短时间</h1>
+<p>也是很基础的一类题型，可能出现难以理解的点是，容易以为力作用的最短时间就是运动时间，理解后会很容易。<br>
+在此问题之前，我们需要求出匀加速直线运动的加速度，和匀减速直线运动的加速度，一般第一问或题目会给出/需要求。<br>
+<img src="ph2_anim.gif" alt="力作用最短时间问题的演示"><br>
+做题时，我们需要画一个$v-t$图像，针对这种$0-v-0$的问题。<br>
+我们会得到一个三角形，这个三角形的面积就是总位移。<br>
+动图演示的也很清楚了，我们有一个未知量$t$，前半段运动三角形的高就是$a_1t$，后半段运动的底边长是$\frac{a_1}{a_2}t$，然后正常数学方法代入求解即可得到时间，总时间乘$a_1t$乘$\frac{1}{2}$=总位移。</p>
+<p>为什么叫“最短”：力作用时间再短，速度不够，到不了目标点；再长，速度太大，会冲过目标点。刚好停在目标点的那一次，就是最短的作用时间。力撤掉的那一刻，速度最大。</p>
 <h1>5 弹簧运动类型</h1>
+<p><img src="spring-state.png" alt="弹簧运动示意图"><br>
+这种题目，若是用大脑想，那么很容易做错。<br>
+直接受力分析会方便一些。<br>
+刚开始没有触碰到弹簧的时候，小球处于加速状态，接触到后，加速度逐渐变小，但<strong>仍处于加速状态</strong>，然后到a=0时，也就是平衡点时，此时速度最大，之后加速度开始为负，变成减速运动，最终到达最低点。最低点时，加速度方向向上，大小最大。<br>
+<img src="spring_anim.gif" alt="小球压缩弹簧的演示"></p>
 <h1>6 斜面多段运动</h1>
+<p><img src="incline-problem.png" alt="斜面多段运动示意图"><br>
+这种题要注意，到达最高点后摩擦力方向改变，然后其他就是普通计算，需要什么求什么。<br>
+写一个完整过程。</p>
+<p>解：</p>
+<p>（1）</p>
+<p>$$a=\frac{\Delta v}{t}=\frac{16\ \mathrm{m/s}}{2\ \mathrm{s}}=8\ \mathrm{m/s^2}$$</p>
+<p>这里是逆向写法：从 B 点往回看，初速为零。</p>
+<p>$$x=\frac12at^2=\frac12\times8\times2^2=16\ \mathrm{m}$$</p>
+<p>（2）上滑过程。取沿斜面向下为正方向。</p>
+<p>$$\begin{cases}x:\ f+G_x=ma\\ y:\ F_N=G_y\end{cases}$$</p>
+<p>其中 $G_x=mg\sin\theta$，$G_y=mg\cos\theta$，$f=\mu mg\cos\theta$。</p>
+<p>由 $f+G_x=ma$ 得</p>
+<p>$$\mu mg\cos\theta+mg\sin\theta=ma$$</p>
+<p>同除 $m$：</p>
+<p>$$\mu g\cos\theta+g\sin\theta=a$$</p>
+<p>代值：</p>
+<p>$$\mu\times10\times0.8+10\times0.6=8$$</p>
+<p>得 $\mu=0.25$。</p>
+<p>下滑过程。正方向不变，仍沿斜面向下。</p>
+<p>$$\begin{cases}x:\ G_x-f=ma'\\ y:\ F_N=G_y\end{cases}$$</p>
+<p>由 $G_x-f=ma'$ 得</p>
+<p>$$mg\sin\theta-\mu mg\cos\theta=ma'$$</p>
+<p>同除 $m$：</p>
+<p>$$g\sin\theta-\mu g\cos\theta=a'$$</p>
+<p>代值：</p>
+<p>$$10\times0.6-0.25\times10\times0.8=4$$</p>
+<p>得 $a'=4\ \mathrm{m/s^2}$，方向沿斜面向下。</p>
+<p>回到 A 点时：</p>
+<p>$$v^2=2a'x=2\times4\times16=128$$</p>
+<p>$$v=8\sqrt2\ \mathrm{m/s}$$</p>
+<p>（3）下滑时间。</p>
+<p>$$16=\frac12\times4\times t'^2$$</p>
+<p>$$t'=2\sqrt2\ \mathrm{s}$$</p>
+<p>总时间：</p>
+<p>$$t+t'=(2+2\sqrt2)\ \mathrm{s}$$</p>
+<p><img src="incline_anim.gif" alt="斜面多段运动的演示"></p>
 <h1>7 绳子倾角模型</h1>
+<p>依旧，做牛二的题不需要苦思冥想，先进行受力分析。<br>
+然后自然地写出不同方向上的力后一切都好办了。<br>
+注意到我们这里需要一个小知识点：<br>
+$$
+\frac{\sin \theta}{\cos\theta}=\tan \theta
+$$<br>
+然后就很好写了。<br>
+最朴素的就是这些公式了，但是不要背，自己推几遍就行<br>
+$$
+\begin{cases}
+X: F_{\text{合}}=T \cdot \sin \theta\\
+Y: T \cdot \cos \theta=mg
+\end{cases}
+$$</p>
+<p>$$
+ma=T \cdot \sin \theta
+$$</p>
+<p>$$
+ma=\frac{mg}{\cos \theta} \cdot \sin \theta
+$$</p>
+<p>$$
+a=g \cdot \tan \theta
+$$<br>
+主要就是要观察加速度的方向。</p>
+<p>顺带记住这个考法：题目只给角度，加速度能求，拉力求不出来，因为还缺小球的质量。</p>
+<p><img src="car_anim.gif" alt="绳子倾角模型的演示"></p>
 <h1>8 超重失重</h1>
+<p>这块问题我们需要记住的就是：超重a向上，失重a向下<br>
+如何运用呢？<br>
+依旧是先受力分析，然后判断加速度方向。</p>
+<p>只看加速度方向，不看速度方向。减速上升也是失重，减速下降才是超重。<br>
+<img src="elev_anim.gif" alt="电梯超重失重的演示"></p>
 <h1>9 单物体弹簧突变</h1>
 <h1>10 分解加速度</h1>
 <h1>11 多物体牛二</h1>
@@ -556,7 +636,7 @@ $$<br>
       </a>
     </li>
     <li class="social-share-li">
-      <a target="_blank" rel="noopener noreferrer" class="social-share-icon" href="mailto:?subject=牛顿第二定律物理题简明教程（更新至第3部分&body=Hi,I found this website and thought you might like it https://blog.vesperon.online/cn/newton-second-law-tutorial/">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon" href="mailto:?subject=牛顿第二定律物理题简明教程（更新至第8部分&body=Hi,I found this website and thought you might like it https://blog.vesperon.online/cn/newton-second-law-tutorial/">
         <i class="fa fa-envelope fa-1x" aria-hidden="true"></i>
       </a>
     </li>
