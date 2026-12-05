@@ -824,37 +824,6 @@ start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </scrip
 </script>
 
 
-<!-- 演示动图：点击后用 GIF 替换首帧，原地播放 -->
-<script>
-(function () {
-  function play(box) {
-    if (!box || box.hasAttribute('data-playing')) return;
-    var src = box.getAttribute('data-src');
-    if (!src) return;
-    var img = box.querySelector('img');
-    if (!img) return;
-    box.setAttribute('data-playing', '1');
-    img.src = src;
-    img.alt = (box.getAttribute('aria-label') || '').replace(/^播放动图：/, '');
-    var badge = box.querySelector('.gif-player-badge');
-    if (badge) badge.remove();
-    box.removeAttribute('role');
-    box.removeAttribute('tabindex');
-  }
-
-  document.addEventListener('click', function (e) {
-    var box = e.target.closest ? e.target.closest('.gif-player') : null;
-    if (box) play(box);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var box = e.target.closest ? e.target.closest('.gif-player') : null;
-    if (box) { e.preventDefault(); play(box); }
-  });
-})();
-</script>
-
 
 		<!-- Search -->
 		
