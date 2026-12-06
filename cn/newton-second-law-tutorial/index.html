@@ -114,7 +114,7 @@
   <link rel="canonical" href="https://blog.vesperon.online/cn/newton-second-law-tutorial/">
   <title>
     
-      牛顿第二定律物理题简明教程（更新至第8部分 - Gathering Feathers
+      牛顿第二定律物理题简明教程（更新至11.1 - Gathering Feathers
     
   </title>
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -349,7 +349,7 @@
               <a class="tag" href="/tags/whk/" title="whk">whk</a>
               
             </div>
-            <h1>牛顿第二定律物理题简明教程（更新至第8部分</h1>
+            <h1>牛顿第二定律物理题简明教程（更新至11.1</h1>
             <h2 class="subheading"></h2>
             <span class="meta">
               Posted by Vesperon on
@@ -361,11 +361,11 @@
             <!-- WordCount start -->
             <div class="blank_box"></div>
             <span class="meta">
-              Estimated Reading Time <span class="post-count">15</span> Minutes
+              Estimated Reading Time <span class="post-count">25</span> Minutes
             </span>
             <div class="blank_box"></div>
             <span class="meta">
-              Words <span class="post-count">2.3k</span> In Total
+              Words <span class="post-count">3.2k</span> In Total
             </span>
             <div class="blank_box"></div>
             <!-- WordCount end -->
@@ -458,7 +458,7 @@
 <p>拉力往上提，等于替地面分担了一部分重力，地面压得轻了，所以实际支持力是重力减去拉力竖直方向的那一部分，支持力变小。只有斜向下推，才是重力加上那一部分。</p>
 <p>支持力变小，摩擦力跟着变小，这就是斜向上拉省力的原因。</p>
 <p>求摩擦力之前先看物块动没动。没动，摩擦力由水平方向平衡决定，等于拉力水平方向的那一部分，跟支持力没关系。动了，才是摩擦系数乘实际支持力。</p>
-<h2 id="1-2-如何快速判断-MATHBLOCKs5oqln-418-、-MATHBLOCKs5oqln-419-、-MATHBLOCKs5oqln-420-的使用">1.2 如何快速判断 $\sin \theta$、$\cos \theta$、$\tan \theta$ 的使用</h2>
+<h2 id="1-2-如何快速判断-MATHBLOCKns7kc8-418-、-MATHBLOCKns7kc8-419-、-MATHBLOCKns7kc8-420-的使用">1.2 如何快速判断 $\sin \theta$、$\cos \theta$、$\tan \theta$ 的使用</h2>
 <p>这块看着没必要，做题时反应快慢差别很大。</p>
 <p>多数人是题做多了自然会，但有个判断法，比背结论快。</p>
 <p>主要是要判断，这个角挨着哪条边。</p>
@@ -561,9 +561,39 @@ $$<br>
 <p>只看加速度方向，不看速度方向。减速上升也是失重，减速下降才是超重。<br>
 <a href="elev_anim.gif">▶ 查看动图：电梯超重失重的演示</a></p>
 <h1>9 单物体弹簧突变</h1>
+<p><a href="cut_anim.gif">▶ 查看动图：弹簧突变（剪断轻绳瞬间）</a><br>
+做这种题的时候，我们依旧是需要受力分析。</p>
+<p>关键只有一条：弹簧的弹力在瞬间不变。弹簧的形变需要时间恢复，剪断绳子、撤掉外力的那一刹那，弹簧的力还是原来那么大。</p>
+<p>和它相对的是绳子和杆：轻绳的拉力可以突变，剪断就立刻消失；杆的弹力也能突变。</p>
+<p>所以这类题的顺序是，先找出哪个力在瞬间不变，再拿剩下的力求合力。</p>
+<p>后续还要学多物体的弹簧突变，这里是一个基础。</p>
+<p>动图里这道题，弹簧与竖直方向成 53 度，剪断水平轻绳的瞬间弹簧力不变，竖直方向仍然平衡，合力只剩水平方向，加速度水平，大小是 $\frac{4}{3}g$。完整计算在动图里。</p>
 <h1>10 分解加速度</h1>
+<p>很好理解的一类题型，首先我们要知道，不仅是力，矢量都可以做分解。<br>
+当我们遇到，如果只看受力，建系十分简单，而加速度和力的方向完全不一致，沿加速度方向建系十分麻烦，要分解多个力时，可以选择分解加速度。<br>
+当然这并不是说，把加速度当成力，只是把加速度分解到了竖直方向和水平方向，计算时还是要将他们当作加速度来算。<br>
+<img src="accel-decompose.png" alt="加速度分解示意图"><br>
+观察这道题，注意到力的方向自然组成了平面直角坐标系，而加速度的方向是沿斜面向上，如果按往常思路来说，要在加速度方向上建系，我们就需要分解三个力，当然也不是不能算，就是很麻烦而且很奇怪。<br>
+此时我们只需将加速度分解到竖直和水平方向上，一切就迎刃而解了。<br>
+推荐尝试自己写一遍再看动图。<br>
+<a href="esc_anim.gif">▶ 查看动图：分解加速度解题过程</a></p>
+<p>答案：人对电梯的压力是 560 牛，静摩擦力是 80 牛。竖直方向的支持力不等于重力，因为加速度有竖直分量，支持力还要多出 $ma\sin37^\circ$ 那一块。</p>
 <h1>11 多物体牛二</h1>
+<p>从这里开始难度就上升了。</p>
 <h2 id="11-1-一平衡一牛二模型">11.1 一平衡一牛二模型</h2>
+<p>静：相对地面静止。</p>
+<p>这块问题很容易让人觉得，某个物体不是在动吗，为什么按静止做受力分析。</p>
+<p>判据只有一条：看它相对地面有没有加速度。相对地面静止，合外力就是零。相对斜面静止不算数，斜面本身在动的话，它照样有加速度。</p>
+<p>这题斜面固定，猫相对斜面位置不变，就等于相对地面静止。猫在板上往上跑，是为了抵消木板的下滑，它自己停在原处。<br>
+<img src="cat-plank.png" alt="猫与木板示意图"><br>
+例如这道题，我们分析猫的受力时，它受到的摩擦力是沿斜面向上的，因为其相对地面静止。猫平衡，所以这个摩擦力等于重力沿斜面的分量 $mg\sin\alpha$。</p>
+<p>木板反过来受猫给的摩擦力，方向沿斜面向下，大小相同。木板自己还有重力沿斜面的分量 $2mg\sin\alpha$。两个力同向，加起来是 $3mg\sin\alpha$，除以木板质量 $2m$，加速度是 $\frac{3}{2}g\sin\alpha$。</p>
+<p>其他可以看动图。<br>
+<a href="cat_anim.gif">▶ 查看动图：猫与木板</a></p>
+<p><img src="pole-two-men.png" alt="两人一杆示意图"><br>
+这道题可以作为练手，主要是需要想清楚人和杆这个整体的受力，受一个向下的摩擦力，向上的支持力和自身重力，而不受到质量m的人的重力。</p>
+<p>结果：竿上人受的摩擦力是 $m(g-a)$，方向向上；地面的人受的支持力是 $Mg+m(g-a)$。它比两人一杆的总重力少了 $ma$，因为竿上人在加速下滑，处在失重状态。<br>
+<a href="pole_anim.gif">▶ 查看动图：两人一杆</a></p>
 <h2 id="11-2-连接体">11.2 连接体</h2>
 <h2 id="11-3-多物体弹簧突变">11.3 多物体弹簧突变</h2>
 <h2 id="11-4-叠加体">11.4 叠加体</h2>
@@ -636,7 +666,7 @@ $$<br>
       </a>
     </li>
     <li class="social-share-li">
-      <a target="_blank" rel="noopener noreferrer" class="social-share-icon" href="mailto:?subject=牛顿第二定律物理题简明教程（更新至第8部分&body=Hi,I found this website and thought you might like it https://blog.vesperon.online/cn/newton-second-law-tutorial/">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon" href="mailto:?subject=牛顿第二定律物理题简明教程（更新至11.1&body=Hi,I found this website and thought you might like it https://blog.vesperon.online/cn/newton-second-law-tutorial/">
         <i class="fa fa-envelope fa-1x" aria-hidden="true"></i>
       </a>
     </li>
