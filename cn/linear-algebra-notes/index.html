@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<!-- Head tag (contains Google-Analytics、Baidu-Tongji)-->
+<head>
+  <!-- Google Analytics -->
+  
+
+  <!-- Baidu Tongji -->
+  
+
+  <!-- Baidu Push -->
+  
+
+  <meta charset="utf-8"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+
+  <!-- 作者的搜索引擎验证标签已移除：保留它们会让别人的 Google/百度账号能验证你的域名所有权 -->
+  <!-- 你自己要用时，把从 Search Console 拿到的 meta 贴在这里 -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="羽毛落处，皆是归处；于万千轻盈中，拾得其一。"/>
+  <meta name="keyword" content="Vesperon,blog"/>
+  <link rel="shortcut icon" href="/img/avatar/favicon.png"/>
+
+  
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+      };
+    </script>
+    <script id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
+
+  <!-- Place this tag in your head or just before your close body tag. -->
+  <script async="async" defer="defer" src="https://buttons.github.io/buttons.js"></script>
+
+  
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/beantech.min.css"/>
+
+    <!-- Pygments Highlight CSS -->
+    <link rel="stylesheet" href="/css/highlight.css"/>
+    <link rel="stylesheet" href="/css/widget.css"/>
+    <link rel="stylesheet" href="/css/rocket.css"/>
+    <link rel="stylesheet" href="/css/signature.css"/>
+    <link rel="stylesheet" href="/css/catalog.css"/>
+    <link rel="stylesheet" href="/css/livemylife.css"/>
+
+    
+      <!-- wave start -->
+      <link rel="stylesheet" href="/css/wave.css"/>
+      <!-- wave end -->
+    
+
+    
+      <!-- top start (article top hot config) -->
+      <link rel="stylesheet" href="/css/top.css"/>
+      <!-- top end -->
+    
+
+    
+      <!-- ThemeColor start -->
+      <link rel="stylesheet" href="/css/scroll.css"/>
+      <!-- ThemeColor end -->
+    
+
+    
+      <!-- viewer start (Picture preview) -->
+      <link rel="stylesheet" href="/css/viewer.min.css"/>
+      <!-- viewer end -->
+    
+
+    
+      <!-- Search start -->
+      <link rel="stylesheet" href="/css/search.css"/>
+      <!-- Search end -->
+    
+
+    
+      <!-- ThemeColor start -->
+      <link rel="stylesheet" href="/css/themecolor.css"/>
+      <!-- ThemeColor end -->
+    
+
+    
+
+    
+  
+
+  <!-- Custom Fonts -->
+  <!-- <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
+  <!-- Hux change font-awesome CDN to qiniu -->
+  <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" type="text/css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Hux Delete, sad but pending in China <link href='http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'> <link
+  href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/ css'> -->
+
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]> <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script> <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script> <![endif]-->
+
+  <!-- ga & ba script hoook -->
+  <link rel="canonical" href="https://blog.vesperon.online/cn/linear-algebra-notes/">
+  <title>
+    
+      【线性代数】学习笔记 - Gathering Feathers
+    
+  </title>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<!-- hack iOS CSS :active style -->
+
+	<body ontouchstart="" class="body--light body--dark">
+
+
+		<!-- ThemeColor -->
+		
+		<!-- ThemeColor -->
+<style type="text/css">
+  .body--light {
+    --light-mode: none;
+    --dark-mode: block;
+  }
+  .body--dark {
+    --light-mode: block;
+    --dark-mode: none;
+  }
+  i.mdui-icon.material-icons.light-mode {
+    display: var(--light-mode);
+  }
+  i.mdui-icon.material-icons.dark-mode {
+    display: var(--dark-mode);
+  }
+</style>
+<button class="toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+  <i class="mdui-icon material-icons light-mode"></i>
+  <i class="mdui-icon material-icons dark-mode"></i>
+</button>
+<script>
+  function getCookieValue(name) {
+    var match = document.cookie.match('(^|[^;]+)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return match ? match.pop() : '';
+  }
+
+  var savedTheme = getCookieValue('sb-color-mode');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    document.body.classList.toggle('body--dark', savedTheme === 'dark');
+  }
+
+  var toggleBtn = document.querySelector('.toggle');
+  function updateThemeToggle() {
+    toggleBtn.setAttribute('aria-pressed', String(document.body.classList.contains('body--dark')));
+  }
+  updateThemeToggle();
+
+  toggleBtn.addEventListener('click', function () {
+    document.body.classList.toggle('body--dark');
+    var theme = document.body.classList.contains('body--dark') ? 'dark' : 'light';
+    var exp = new Date();
+    exp.setFullYear(exp.getFullYear() + 1);
+    document.cookie = 'sb-color-mode=' + theme + ';expires=' + exp.toUTCString() + ';path=/;SameSite=Lax';
+    updateThemeToggle();
+  });
+</script>
+
+		
+
+		<!-- Gitter -->
+		
+
+		<!-- Navigation (contains search)-->
+		<!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/">Vesperon</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <!-- Known Issue, found by Hux: <nav>'s height woule be hold on by its content. so, when navbar scale out, the <nav> will cover tags. also mask any touch event of tags, unfortunately. -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          <li>
+            <a href="/">首页</a>
+          </li>
+
+          
+          
+          
+          
+          
+          <li>
+            <a href="/categories/">分类</a>
+          </li>
+          
+          
+          
+          
+          <li>
+            <a href="/tags/">标签</a>
+          </li>
+          
+          
+          
+          
+          <li>
+            <a href="/archive/">归档</a>
+          </li>
+          
+          
+          
+          
+          <li>
+            <a href="/about/">关于</a>
+          </li>
+          
+          
+
+          
+          <li>
+            <a class="popup-trigger">
+              <span class="search-icon"></span>搜索</a>
+          </li>
+          
+
+          <!-- LangSelect -->
+          
+          
+          
+          
+          
+          
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+<!-- progress -->
+<div id="progress">
+  <div class="line" style="width: 0%;"></div>
+</div>
+
+<script>
+  // Drop Bootstarp low-performance Navbar Use customize navbar with high-quality material design animation in high-perf jank-free CSS3 implementation
+  var $body = document.body;
+  var $toggle = document.querySelector('.navbar-toggle');
+  var $navbar = document.querySelector('#huxblog_navbar');
+  var $collapse = document.querySelector('.navbar-collapse');
+
+  $toggle.addEventListener('click', handleMagic)
+
+  function handleMagic(e) {
+    if ($navbar.className.indexOf('in') > 0) {
+      // CLOSE
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if ($navbar.className.indexOf('in') < 0) {
+          $collapse.style.height = "0px"
+        }
+      }, 400)
+    } else {
+      // OPEN
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+</script>
+
+
+		<!-- Post Header (contains intro-header、signature、wordcount、busuanzi、waveoverlay) -->
+		<!-- Modified by Yu-Hsuan Yen -->
+<!-- Post Header -->
+
+  <style type="text/css">
+    .body--light {
+      /* intro-header */
+      --intro-header-background-image-url-home: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.45)), url('/img/header_img/sunshine-sea.jpg');
+      --intro-header-background-image-url-post: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.45)), url('/img/header_img/anime-little-queen.jpg');
+      --intro-header-background-image-url-page: linear-gradient(rgba(0, 0, 0, 0.40), rgba(0, 0, 0, 0.56)), url('//img/header_img/anime-little-queen.jpg');
+    }
+    .body--dark {
+      --intro-header-background-image-url-home: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.52)), url('/img/header_img/sunshine-sea.jpg');
+      --intro-header-background-image-url-post: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.52)), url('/img/header_img/anime-little-queen.jpg');
+      --intro-header-background-image-url-page: linear-gradient(rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.62)), url('//img/header_img/anime-little-queen.jpg');
+    }
+
+    header.intro-header {
+       /*post*/
+        background-image: var(--intro-header-background-image-url-post);
+        /* background-image: url('/img/header_img/anime-little-queen.jpg'); */
+      
+    }
+
+    
+  </style>
+
+
+<!-- Keep the wave edge flush with the header when the theme is served from a CDN. -->
+<style>
+  .preview-overlay .preview-waves {
+    display: block;
+    vertical-align: top;
+  }
+
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+</style>
+
+
+
+
+<header class="intro-header">
+  <!-- Signature -->
+  <div id="signature">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+          
+          <div class="post-heading">
+            <div class="tags">
+              
+              <a class="tag" href="/tags/AI/" title="AI">AI</a>
+              
+              <a class="tag" href="/tags/数学/" title="数学">数学</a>
+              
+            </div>
+            <h1>【线性代数】学习笔记</h1>
+            <h2 class="subheading"></h2>
+            <span class="meta">
+              Posted by Vesperon on
+              2026-12-07
+            </span>
+
+
+            
+            <!-- WordCount start -->
+            <div class="blank_box"></div>
+            <span class="meta">
+              Estimated Reading Time <span class="post-count">45</span> Minutes
+            </span>
+            <div class="blank_box"></div>
+            <span class="meta">
+              Words <span class="post-count">3.2k</span> In Total
+            </span>
+            <div class="blank_box"></div>
+            <!-- WordCount end -->
+            
+            
+            
+            <!-- 单篇阅读量：自建计数 start -->
+            <span class="meta" id="vc_post_pv_wrap" style="display:none">
+              Viewed <span id="vc_post_pv">&mdash;</span> Times
+            </span>
+            <!-- 单篇阅读量 end -->
+            
+            
+
+
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- waveoverlay start -->
+  <div class="preview-overlay">
+    <svg class="preview-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+      <defs>
+        <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+      </defs>
+      <g class="preview-parallax">
+        <use xlink:href="#gentle-wave" x="48" y="0" fill=var(--gentle-wave1)></use>
+        <use xlink:href="#gentle-wave" x="48" y="3" fill=var(--gentle-wave2)></use>
+        <use xlink:href="#gentle-wave" x="48" y="5" fill=var(--gentle-wave3)></use>
+        <use xlink:href="#gentle-wave" x="48" y="7" fill=var(--gentle-wave)></use>
+      </g>
+    </svg>
+  </div>
+  <!-- waveoverlay end -->
+  
+
+</header>
+
+
+<!-- 页面级背景构图微调：在页面 front-matter 里写 header-position 即可 -->
+
+<style type="text/css">
+  header.intro-header { background-position: center 45% !important; }
+</style>
+
+
+
+		<!-- Main Content (Post contains
+	Pager、
+	tip、
+	socialshare、
+	gitalk、gitment、disqus-comment、
+	Catalog、
+	Sidebar、
+	Featured-Tags、
+	Friends Blog、
+	anchorjs、
+	) -->
+		<!-- Modify by Yu-Hsuan Yen -->
+<!-- Post Content -->
+<article>
+  <div class="container">
+    <div class="row">
+      <!-- Post Container -->
+      <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
+
+        <p>了解为主，计算等实际用途不大。</p>
+<h1>1 行列式</h1>
+<h2 id="1-1-二元线性方程组的求解">1.1 二元线性方程组的求解</h2>
+<p>$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 = b_1 \\
+a_{21}x_1 + a_{22}x_2 = b_2
+\end{cases}
+$$</p>
+<p>消元后得到</p>
+<p>$$
+(a_{11}a_{22} - a_{12}a_{21})\,x_1 = b_1a_{22} - a_{12}b_2
+$$</p>
+<p>$$
+(a_{11}a_{22} - a_{12}a_{21})\,x_2 = a_{11}b_2 - b_1a_{21}
+$$</p>
+<p>因此</p>
+<p>$$
+x_1 = \frac{b_1a_{22} - a_{12}b_2}{a_{11}a_{22} - a_{12}a_{21}},
+\qquad
+x_2 = \frac{a_{11}b_2 - b_1a_{21}}{a_{11}a_{22} - a_{12}a_{21}}
+$$</p>
+<h2 id="1-2-二阶行列式">1.2 二阶行列式</h2>
+<p>$$
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 = b_1 \\
+a_{21}x_1 + a_{22}x_2 = b_2
+\end{cases}
+\qquad
+\begin{matrix}
+a_{11} &amp; a_{12} \\
+a_{21} &amp; a_{22}
+\end{matrix}
+\qquad
+\begin{vmatrix}
+a_{11} &amp; a_{12} \\
+a_{21} &amp; a_{22}
+\end{vmatrix}
+$$</p>
+<p>表达式 $a_{11}a_{22} - a_{12}a_{21}$ 即为二阶行列式。</p>
+<p>$$
+D =
+\begin{vmatrix}
+a_{11} &amp; a_{12} \\
+a_{21} &amp; a_{22}
+\end{vmatrix}
+= a_{11}a_{22} - a_{12}a_{21}
+$$</p>
+<p>其中 $a_{ij}\ (i=1,2;\ j=1,2)$ 称为元素。$i$ 代表行标，$j$ 代表列标。</p>
+<h2 id="1-3-行列式和矩阵的差异">1.3 行列式和矩阵的差异</h2>
+<h3 id="1-3-1-行列式">1.3.1 行列式</h3>
+<p>$$
+\begin{vmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{vmatrix}
+= \sum_{p_1p_2\cdots p_n} (-1)^{t(p_1p_2\cdots p_n)}\, a_{1p_1}a_{2p_2}\cdots a_{np_n}
+$$</p>
+<ul>
+<li>行数等于列数</li>
+<li>共有 $n^2$ 个元素</li>
+<li>结果是一个数</li>
+</ul>
+<h3 id="1-3-2-矩阵">1.3.2 矩阵</h3>
+<p>$$
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
+\end{pmatrix}
+$$</p>
+<ul>
+<li>行数<strong>不一定</strong>等于列数（方阵是特例）</li>
+<li>共有 $m \times n$ 个元素</li>
+<li>本质上就是一个数表</li>
+</ul>
+<h1>2 矩阵</h1>
+<h2 id="2-1-矩阵的组成">2.1 矩阵的组成</h2>
+<p>矩阵是由行和列来组成的：</p>
+<p>$$
+A =
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
+\end{pmatrix}
+$$</p>
+<ul>
+<li>第一行：$a_{11},\ a_{12},\ \cdots,\ a_{1n}$</li>
+<li>第二行：$a_{21},\ a_{22},\ \cdots,\ a_{2n}$</li>
+<li>第一列：$a_{11},\ a_{21},\ \cdots,\ a_{m1}$</li>
+<li>第二列：$a_{12},\ a_{22},\ \cdots,\ a_{m2}$</li>
+</ul>
+<h2 id="2-2-矩阵的特殊形式：行向量与列向量">2.2 矩阵的特殊形式：行向量与列向量</h2>
+<p>只有一行或只有一列的矩阵，分别称为行向量和列向量：</p>
+<p>$$
+\text{行向量：}\quad (a_1 \ \ a_2 \ \ \cdots \ \ a_n)
+$$</p>
+<p>$$
+\text{列向量：}\quad
+\begin{pmatrix}
+a_1\\
+a_2\\
+\vdots\\
+a_n
+\end{pmatrix}
+$$</p>
+<h1>3 方阵</h1>
+<p>行和列一样就是方阵，一般叫做 $n$ 阶方阵。</p>
+<p>$$
+A = A_{n\times n} = A_n =
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{pmatrix}
+= (a_{ij})_{n\times n}
+$$</p>
+<h1>4 三角矩阵</h1>
+<p>上三角矩阵（主对角线下方全为 0）：</p>
+<p>$$
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+0      &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp;        &amp; \vdots\\
+0      &amp; 0      &amp; \cdots &amp; a_{nn}
+\end{pmatrix}
+$$</p>
+<p>下三角矩阵（主对角线上方全为 0）：</p>
+<p>$$
+\begin{pmatrix}
+a_{11} &amp; 0      &amp; \cdots &amp; 0\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; 0\\
+\vdots &amp; \vdots &amp;        &amp; \vdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{pmatrix}
+$$</p>
+<h1>5 对角阵与单位矩阵</h1>
+<p>对角阵（除主对角线外全为 0）：</p>
+<p>$$
+\begin{pmatrix}
+\lambda_1 &amp; 0         &amp; \cdots &amp; 0\\
+0         &amp; \lambda_2 &amp; \cdots &amp; 0\\
+\vdots    &amp; \vdots    &amp;        &amp; \vdots\\
+0         &amp; 0         &amp; \cdots &amp; \lambda_n
+\end{pmatrix}
+$$</p>
+<p>单位矩阵（主对角线全为 1，其余全为 0）：</p>
+<p>$$
+\begin{pmatrix}
+1 &amp; 0 &amp; \cdots &amp; 0\\
+0 &amp; 1 &amp; \cdots &amp; 0\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+0 &amp; 0 &amp; \cdots &amp; 1
+\end{pmatrix}
+$$</p>
+<h1>6 同型矩阵与矩阵相等</h1>
+<p>两个矩阵行数、列数都相同时，称为同型矩阵，例如下面两个都是 $3\times 2$：</p>
+<p>$$
+\begin{pmatrix} 1 &amp; 2 \\ 5 &amp; 6 \\ 3 &amp; 7 \end{pmatrix}
+\quad \text{与} \quad
+\begin{pmatrix} 14 &amp; 3 \\ 8 &amp; 4 \\ 3 &amp; 9 \end{pmatrix}
+$$</p>
+<p>在同型的前提下，且对应元素全部相等，才叫矩阵相等：</p>
+<p>$$
+a_{ij} = b_{ij}\quad (i=1,2,\cdots,m;\ j=1,2,\cdots,n)
+$$</p>
+<h1>7 矩阵基本运算</h1>
+<p>设有两个 $m\times n$ 的矩阵 $A=(a_{ij})$、$B=(b_{ij})$。</p>
+<p>加减法（对应位置相加减，要求同型）：</p>
+<p>$$
+A+B=
+\begin{pmatrix}
+a_{11}+b_{11} &amp; a_{12}+b_{12} &amp; \cdots &amp; a_{1n}+b_{1n}\\
+a_{21}+b_{21} &amp; a_{22}+b_{22} &amp; \cdots &amp; a_{2n}+b_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{m1}+b_{m1} &amp; a_{m2}+b_{m2} &amp; \cdots &amp; a_{mn}+b_{mn}
+\end{pmatrix}
+$$</p>
+<h1>8 矩阵的乘法</h1>
+<p>例：两个商场、三种电视机，求销售额。条件是 $A$ 的列数等于 $B$ 的行数。</p>
+<p>$A$ 的行是商场（百佳、华润），列是品牌（长虹、康佳、创维）：</p>
+<p>$$
+A=\begin{pmatrix} 12 &amp; 8 &amp; 10 \\ 14 &amp; 9 &amp; 6 \end{pmatrix}
+$$</p>
+<p>$B$ 的行依次是长虹、康佳、创维的单价：</p>
+<p>$$
+B=\begin{pmatrix} 2.5 \\ 3 \\ 3.5 \end{pmatrix}
+$$</p>
+<p>销售额：</p>
+<p>$$
+C = AB =
+\begin{pmatrix} 12 &amp; 8 &amp; 10 \\ 14 &amp; 9 &amp; 6 \end{pmatrix}
+\begin{pmatrix} 2.5 \\ 3 \\ 3.5 \end{pmatrix}
+=
+\begin{pmatrix}
+12\times 2.5 + 8\times 3 + 10\times 3.5\\
+14\times 2.5 + 9\times 3 + 6\times 3.5
+\end{pmatrix}
+=
+\begin{pmatrix} 89 \\ 83 \end{pmatrix}
+$$</p>
+<h1>9 乘法没有交换律</h1>
+<p>$$
+A=\begin{pmatrix} -2 &amp; 4 \\ 1 &amp; -2 \end{pmatrix}
+\qquad
+B=\begin{pmatrix} 2 &amp; 4 \\ -3 &amp; -6 \end{pmatrix}
+\qquad
+AB=\begin{pmatrix} -16 &amp; -32 \\ 8 &amp; 16 \end{pmatrix}
+\qquad
+BA=\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}
+$$</p>
+<p>这里 $AB\neq BA$，所以矩阵乘法不满足交换律。但满足结合律与分配律：</p>
+<p>$$
+(AB)C = A(BC)
+$$</p>
+<p>$$
+\lambda(AB) = (\lambda A)B = A(\lambda B)
+$$</p>
+<p>$$
+A(B+C) = AB + AC
+$$</p>
+<p>$$
+(B+C)A = BA + CA
+$$</p>
+<h1>10 线性方程组写成矩阵形式</h1>
+<p>$$
+AX = b \iff
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1\\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2\\
+\cdots\cdots\cdots\cdots\cdots\cdots\\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}
+$$</p>
+<p>其中</p>
+<p>$$
+A=
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
+\end{pmatrix}
+\qquad
+X=
+\begin{pmatrix}
+x_1\\
+\vdots\\
+x_n
+\end{pmatrix}
+\qquad
+b=
+\begin{pmatrix}
+b_1\\
+\vdots\\
+b_m
+\end{pmatrix}
+$$</p>
+<h1>11 矩阵转置</h1>
+<p>就调换一下行列：</p>
+<p>$$
+A=\begin{pmatrix} 1 &amp; 2 &amp; 0 \\ 3 &amp; -1 &amp; 1 \end{pmatrix}
+\qquad
+A^{T}=\begin{pmatrix} 1 &amp; 3 \\ 2 &amp; -1 \\ 0 &amp; 1 \end{pmatrix}
+$$</p>
+<p>转置的运算律：</p>
+<p>$$
+(A^{T})^{T} = A
+$$</p>
+<p>$$
+(A+B)^{T} = A^{T} + B^{T}
+$$</p>
+<p>$$
+(\lambda A)^{T} = \lambda A^{T}
+$$</p>
+<p>$$
+(AB)^{T} = B^{T}A^{T}
+\ \Rightarrow\
+(A_1A_2\cdots A_n)^{T} = A_n^{T}\cdots A_2^{T}A_1^{T}
+$$</p>
+<h1>12 对称矩阵</h1>
+<p>如果满足 $A^{T} = A$，那么 $A$ 就是对称矩阵，等价于 $a_{ij} = a_{ji}$：</p>
+<p>$$
+a_{ij}=a_{ji}
+\iff
+\begin{pmatrix} 10 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}
+\quad
+\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}
+\quad
+\begin{pmatrix}
+-3 &amp; 2 &amp; -4\\
+2 &amp; 0 &amp; 7\\
+-4 &amp; 7 &amp; 5
+\end{pmatrix}
+$$</p>
+<h1>13 逆矩阵</h1>
+<p>$A$ 为 $n$ 阶方阵，若存在 $n$ 阶方阵 $B$，使得 $AB = BA = I$（单位阵），则称 $B$ 为 $A$ 的逆矩阵，记作</p>
+<p>$$
+B = A^{-1}
+$$</p>
+<p>性质（在可逆前提下）：</p>
+<p>$$
+(A^{T})^{-1} = (A^{-1})^{T}
+$$</p>
+<p>$$
+(A^{-1})^{-1} = A
+$$</p>
+<p>$$
+(\lambda A)^{-1} = \frac{1}{\lambda}A^{-1}\qquad(\lambda\neq0)
+$$</p>
+<p>$$
+(AB)^{-1} = B^{-1}A^{-1}
+$$</p>
+<h1>14 矩阵的秩</h1>
+<p>对于一个 $s\times n$ 的矩阵：</p>
+<p>$$
+A=
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+a_{s1} &amp; a_{s2} &amp; \cdots &amp; a_{sn}
+\end{pmatrix}
+$$</p>
+<p>矩阵 $A$ 的每一行可以看作一个 $n$ 维向量：</p>
+<p>$$
+\alpha_i = (a_{i1},\, a_{i2},\, \cdots,\, a_{in}),\quad i=1,2,\cdots,s
+$$</p>
+<p>$\alpha_1,\alpha_2,\cdots,\alpha_s$ 叫作 $A$ 的行向量。</p>
+<p>矩阵 $A$ 的每一列可以看作一个 $s$ 维向量：</p>
+<p>$$
+\beta_j =
+\begin{pmatrix}
+a_{1j}\\
+a_{2j}\\
+\vdots\\
+a_{sj}
+\end{pmatrix},
+\quad j=1,2,\cdots,n
+$$</p>
+<p>$\beta_1,\beta_2,\cdots,\beta_n$ 叫作 $A$ 的列向量。</p>
+<p>行向量组：</p>
+<p>$$
+\alpha_1 = (1,\, 1,\, 3,\, 1),\quad \alpha_2 = (0,\, 2,\, -1,\, 4),
+$$</p>
+<p>$$
+\alpha_3 = (0,\, 0,\, 0,\, 5),\quad \alpha_4 = (0,\, 0,\, 0,\, 0).
+$$</p>
+<p>对应矩阵</p>
+<p>$$
+A =
+\begin{pmatrix}
+1 &amp; 1 &amp; 3 &amp; 1\\
+0 &amp; 2 &amp; -1 &amp; 4\\
+0 &amp; 0 &amp; 0 &amp; 5\\
+0 &amp; 0 &amp; 0 &amp; 0
+\end{pmatrix}
+$$</p>
+<p>求其极大线性无关组，假设有 $k_1\alpha_1 + k_2\alpha_2 + k_3\alpha_3 = \mathbf{0}$：</p>
+<p>$$
+\begin{cases}
+k_1 = 0,\\
+k_1 + 2k_2 = 0,\\
+3k_1 - k_2 = 0,\\
+k_1 + 4k_2 + 5k_3 = 0
+\end{cases}
+$$</p>
+<p>解得 $k_1 = k_2 = k_3 = 0$，即 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。</p>
+<p>但向量组里还有零向量 $\alpha_4$，所以 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 整个向量组线性相关。</p>
+<p>所以向量组 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的秩为 3。</p>
+<p>对于列向量组同理可得：</p>
+<p>$$
+\beta_3 = \frac{7}{2}\beta_1 - \frac{1}{2}\beta_2 + 0\beta_4
+$$</p>
+<p>但 $\beta_1,\beta_2,\beta_4$ 线性无关，所以向量组 $\beta_1,\beta_2,\beta_3,\beta_4$ 的秩为 3。</p>
+<p>矩阵的行秩 = 列秩。</p>
+<h2 id="14-1-秩该怎么理解">14.1 秩该怎么理解</h2>
+<p>可以对二维图形进行旋转，比如用旋转矩阵：</p>
+<p>$$
+\begin{pmatrix}
+\cos(\theta) &amp; -\sin(\theta)\\
+\sin(\theta) &amp;  \cos(\theta)
+\end{pmatrix}
+$$</p>
+<p>变换后依然是二维的，所以旋转矩阵的秩为 2。</p>
+<p>如果通过这样的矩阵：</p>
+<p>$$
+\begin{pmatrix}
+1 &amp; -1\\
+1 &amp; -1
+\end{pmatrix}
+$$</p>
+<p>变换后是一维的，所以矩阵的秩为 1。</p>
+<h1>15 向量的内积</h1>
+<p>设有 $n$ 维向量：</p>
+<p>$$
+\mathbf{x}=
+\begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix},
+\qquad
+\mathbf{y}=
+\begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{pmatrix}
+$$</p>
+<p>定义</p>
+<p>$$
+[\mathbf{x},\mathbf{y}] = x_1y_1 + x_2y_2 + \cdots + x_ny_n
+$$</p>
+<p>此时把 $[\mathbf{x},\mathbf{y}]$ 叫做向量的内积。也可写成</p>
+<p>$$
+[\mathbf{x},\mathbf{y}]
+= (x_1, x_2, \cdots, x_n)
+\begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{pmatrix}
+= \mathbf{x}^{T}\mathbf{y}
+$$</p>
+<p>对称性：</p>
+<p>$$
+[\mathbf{x},\mathbf{y}] = [\mathbf{y},\mathbf{x}]
+$$</p>
+<p>线性性质：</p>
+<p>$$
+[\lambda\mathbf{x},\mathbf{y}] = \lambda[\mathbf{x},\mathbf{y}]
+$$</p>
+<p>$$
+[\mathbf{x}+\mathbf{y},\mathbf{z}] = [\mathbf{x},\mathbf{z}] + [\mathbf{y},\mathbf{z}]
+$$</p>
+<h1>16 向量的长度</h1>
+<p>$n$ 维向量 $\mathbf{x}$ 的长度：</p>
+<p>$$
+\|\mathbf{x}\| = \sqrt{[\mathbf{x},\mathbf{x}]}
+= \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2} \ \ge 0
+$$</p>
+<p>当 $\|\mathbf{x}\| = 1$ 时，称为单位向量。</p>
+<p>齐次性：</p>
+<p>$$
+\|\lambda\mathbf{x}\| = |\lambda|\cdot\|\mathbf{x}\|
+$$</p>
+<p>三角不等式：</p>
+<p>$$
+\|\mathbf{x}+\mathbf{y}\| \le \|\mathbf{x}\| + \|\mathbf{y}\|
+$$</p>
+<h1>17 向量的正交</h1>
+<p>两两正交的非零向量组成的向量组称为正交向量组。</p>
+<p>若 $\mathbf{a}_1, \mathbf{a}_2, \cdots, \mathbf{a}_r$ 是两两正交的非零向量，则 $\mathbf{a}_1, \mathbf{a}_2, \cdots, \mathbf{a}_r$ 线性无关。</p>
+<p><strong>例</strong>：已知 3 维向量空间 $\mathbb{R}^3$ 中两个向量</p>
+<p>$$
+\mathbf{a}_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix},
+\qquad
+\mathbf{a}_2 = \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}
+$$</p>
+<p>正交，试求一个非零向量 $\mathbf{a}_3$，使 $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$ 两两正交。</p>
+<p><strong>解</strong></p>
+<p>显然 $\mathbf{a}_1 \perp \mathbf{a}_2$。设 $\mathbf{a}_3 = (x_1, x_2, x_3)^{T}$，若 $\mathbf{a}_1 \perp \mathbf{a}_3$、$\mathbf{a}_2 \perp \mathbf{a}_3$，则</p>
+<p>$$
+[\mathbf{a}_1,\mathbf{a}_3] = \mathbf{a}_1^{T}\mathbf{a}_3 = x_1 + x_2 + x_3 = 0
+$$</p>
+<p>$$
+[\mathbf{a}_2,\mathbf{a}_3] = \mathbf{a}_2^{T}\mathbf{a}_3 = x_1 - 2x_2 + x_3 = 0
+$$</p>
+<p>即</p>
+<p>$$
+A\mathbf{x} =
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; -2 &amp; 1 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+=
+\begin{pmatrix} 0 \\ 0 \end{pmatrix}
+$$</p>
+<p>对系数矩阵作初等行变换：</p>
+<p>$$
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; -2 &amp; 1 \end{pmatrix}
+\overset{r}{\sim}
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; -3 &amp; 0 \end{pmatrix}
+\overset{r}{\sim}
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}
+\overset{r}{\sim}
+\begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}
+$$</p>
+<p>得</p>
+<p>$$
+\begin{cases}
+x_1 = -x_3\\
+x_2 = 0
+\end{cases}
+$$</p>
+<p>从而有基础解系</p>
+<p>$$
+\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix},
+\qquad
+\text{令 }
+\mathbf{a}_3 =
+\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}.
+$$</p>
+<h1>18 规范正交基</h1>
+<p>$n$ 维向量 $\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_r$ 是向量空间 $V \subset \mathbb{R}^n$ 中的向量，满足</p>
+<ul>
+<li>$\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_r$ 是向量空间 $V$ 中的一个基；</li>
+<li>$\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_r$ 两两正交；</li>
+<li>$\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_r$ 都是单位向量，</li>
+</ul>
+<p>则称 $\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_r$ 是 $V$ 的一个规范正交基。</p>
+<p>例如</p>
+<p>$$
+\mathbf{e}_1 =
+\begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix},
+\quad
+\mathbf{e}_2 =
+\begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix},
+\quad
+\mathbf{e}_3 =
+\begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \end{pmatrix},
+\quad
+\mathbf{e}_4 =
+\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+$$</p>
+<p>是 $\mathbb{R}^4$ 的一个规范正交基。</p>
+<h1>19 初等行变换</h1>
+<p>前面「向量的正交」那节的例子用了「对系数矩阵作初等行变换」，这里补上它是什么。</p>
+<p><strong>三种初等行变换</strong>：</p>
+<ol>
+<li>交换两行</li>
+<li>某一行乘一个非零常数</li>
+<li>把某一行的 $k$ 倍加到另一行上</li>
+</ol>
+<p>用符号 $A \overset{r}{\sim} B$ 表示「$A$ 经过初等行变换变成 $B$」（两者行等价）。</p>
+<p><strong>为什么有用</strong>：初等行变换不改变方程组的解，也不改变矩阵的秩，所以可以用来化简、求秩、求基础解系。</p>
+<p><strong>例子</strong>（就是前面那一步）：</p>
+<p>$$
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; -2 &amp; 1 \end{pmatrix}
+\overset{r}{\sim}
+\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; -3 &amp; 0 \end{pmatrix}
+\overset{r}{\sim}
+\begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}
+$$</p>
+<ul>
+<li>第一步：第二行减第一行（第 3 种变换）</li>
+<li>第二步：第二行除以 $-3$，再把第一行减去第二行</li>
+</ul>
+<h1>20 与 d2l 的联系</h1>
+<p>线性代数是后面所有张量运算的语言。</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>在 d2l 里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>矩阵乘法</td>
+<td>线性层 $y=Wx+b$ 的全部计算</td>
+</tr>
+<tr>
+<td>转置 $A^{T}$</td>
+<td>反向传播里对权重的梯度（B11）</td>
+</tr>
+<tr>
+<td>内积</td>
+<td>相似度、注意力打分</td>
+</tr>
+<tr>
+<td>向量的长度（范数）</td>
+<td>L2 正则化、梯度裁剪</td>
+</tr>
+<tr>
+<td>正交</td>
+<td>特征之间不相关、PCA 的主成分</td>
+</tr>
+<tr>
+<td>秩</td>
+<td>判断方程组有无解、低秩近似</td>
+</tr>
+<tr>
+<td>逆矩阵</td>
+<td>最小二乘的闭式解 $(X^{T}X)^{-1}X^{T}y$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>torch 里的对应</strong>：</p>
+<ul>
+<li>矩阵乘法：<code>x @ W</code> 或 <code>x.matmul(W)</code></li>
+<li>转置：<code>W.T</code> 或 <code>W.t()</code></li>
+<li>内积：<code>torch.dot(x, y)</code>，批量用 <code>x @ y.T</code></li>
+<li>范数：<code>x.norm()</code>（第 15、16 节的定义就是它的数学来源）</li>
+</ul>
+
+
+        <hr>
+        <!-- Pager -->
+        
+        <ul class="pager">
+          
+          
+          <li class="next">
+            <a href="/cn/newton-second-law-tutorial/" data-toggle="tooltip" data-placement="top" title="牛顿第二定律物理题简明教程（更新至11.1">Next Post &rarr;</a>
+          </li>
+          
+        </ul>
+
+        
+        <!-- tip start -->
+        <!-- tip -->
+<!-- tip start -->
+<div class="tip">
+  <p>
+    
+      如果您喜欢此博客或发现它对您有用，则欢迎对此发表评论。 也欢迎您共享此博客，以便更多人可以参与。 如果博客中使用的图像侵犯了您的版权，请与作者联系以将其删除。 谢谢 ！
+    
+  </p>
+</div>
+<!-- tip end -->
+
+        <!-- tip end -->
+        
+
+        
+        <!-- Sharing Srtart -->
+        <!-- Social Social Share Post -->
+<!-- Docs:https://github.com/overtrue/share.js -->
+
+<div class="social-share" data-initialized="true" data-disabled="tencent ,douban ,qzone ,linkedin ,facebook ,google ,diandian" data-wechat-qrcode-helper="" align="center">
+  <ul class="list-inline text-center social-share-ul">
+    <li class="social-share-li">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon icon-twitter">
+        <i class="fa fa-twitter fa-1x" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="social-share-li">
+      <a class="social-share-icon icon-wechat">
+        <i class="fa fa-weixin fa-1x" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="social-share-li">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon icon-weibo">
+        <i class="fa fa-weibo fa-1x" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="social-share-li">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon icon-qq">
+        <i class="fa fa-qq fa-1x" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="social-share-li">
+      <a target="_blank" rel="noopener noreferrer" class="social-share-icon" href="mailto:?subject=【线性代数】学习笔记&body=Hi,I found this website and thought you might like it https://blog.vesperon.online/cn/linear-algebra-notes/">
+        <i class="fa fa-envelope fa-1x" aria-hidden="true"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<!-- css & js -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css"> -->
+<script defer="defer" async="true" src="https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js"></script>
+
+        <!-- Sharing End -->
+        
+        <hr>
+
+        <!-- comments start -->
+        <!-- 0. utterances（GitHub Issues，无需服务端 / 无密钥） -->
+
+  <!-- utterances start -->
+  <div class="utterances-wrap">
+    <script src="https://utteranc.es/client.js"
+      repo="deliya2011/vesperon-blog"
+      issue-term="pathname"
+      label="comment"
+      theme="github-dark"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+  <script>
+    // 跟随站点明暗切换同步评论框主题
+    (function () {
+      function themeName() {
+        return document.body.classList.contains('body--dark') ? 'github-dark' : 'github-light';
+      }
+      function syncTheme() {
+        var f = document.querySelector('iframe.utterances-frame');
+        if (f && f.contentWindow) {
+          f.contentWindow.postMessage({ type: 'set-theme', theme: themeName() }, 'https://utteranc.es');
+        }
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.querySelector('.toggle');
+        if (btn) btn.addEventListener('click', function () { setTimeout(syncTheme, 60); });
+      });
+    }());
+  </script>
+  <!-- utterances end -->
+
+
+<!-- 1. gitalk comment -->
+
+
+<!-- 2. gitment comment -->
+
+
+<!-- 3. disqus comment -->
+
+
+        <!-- comments end -->
+        <hr>
+
+      </div>
+
+      <!-- Catalog: Tabe of Content -->
+      <!-- Table of Contents -->
+
+
+
+      <!-- Sidebar Container -->
+      <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+        <!-- Featured Tags -->
+        
+        <section>
+          <!-- no hr -->
+          <h5>
+            <a href="/tags/">特色标签</a>
+          </h5>
+          <div class="tags">
+            
+            <a class="tag" href="/tags/AI/" title="AI">AI</a>
+            
+            <a class="tag" href="/tags/数学/" title="数学">数学</a>
+            
+          </div>
+        </section>
+        
+
+        <!-- Friends Blog -->
+        
+        <hr>
+        <h5>链友</h5>
+        <ul class="list-inline friend-links">
+
+          
+          <li>
+            <a href="https://blog.qaaxaap.living/zh/" target="_blank">Qaaxaap</a>
+          </li>
+          
+          <li>
+            <a href="https://pulsar33550336.github.io/" target="_blank">Pulsar</a>
+          </li>
+          
+        </ul>
+        
+      </div>
+    </div>
+  </div>
+</article>
+
+
+
+<!-- anchorjs start -->
+<!-- async load function -->
+<!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
+<script type="text/javascript">
+  // async load function
+  function async (u, c) {
+    var d = document,
+      t = 'script',
+      o = d.createElement(t),
+      s = d.getElementsByTagName(t)[0];
+    o.src = u;
+    if (c) {
+      o.addEventListener('load', function(e) {
+        c(null, e);
+      }, false);
+    }
+    s.parentNode.insertBefore(o, s);
+  };
+</script>
+<script type="text/javascript">
+  //anchor-js, Doc:http://bryanbraun.github.io/anchorjs/
+  async ("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js", function() {
+    anchors.options = {
+      visible: 'hover',
+      placement: 'left',
+      // icon: 'ℬ'
+      icon: '❡'
+    };
+    anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+  });
+</script>
+<style>
+  /* place left on bigger screen */
+  @media all and (min-width: 800px) {
+    .anchorjs-link {
+      position: absolute;
+      left: -0.75em;
+      font-size: 1.1em;
+      margin-top: -0.1em;
+    }
+  }
+</style>
+
+<!-- anchorjs end -->
+
+
+
+		<!-- Footer (contains ThemeColor、viewer) -->
+		<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <ul class="list-inline text-center">
+          
+
+          
+            <li>
+              <a target="_blank" rel="noopener noreferrer" href="https://github.com/deliya2011">
+                <span class="fa-stack fa-lg">
+                  <i class="fa fa-circle fa-stack-2x"></i>
+                  <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                </span>
+              </a>
+            </li>
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+          
+
+        </ul>
+        <p class="copyright text-muted">
+          Copyright &copy;
+          Vesperon
+          2026
+          <br>
+          Theme by
+          <a target="_blank" rel="noopener" href="http://beantech.org">BeanTech</a>
+          <span style="display: inline-block; margin: 0 5px;">
+            <i class="fa fa-heart"></i>
+          </span>
+          re-Ported by
+          <a target="_blank" rel="noopener" href="https://v-vincen.life/">Live My Life</a>
+          |
+          <iframe style="margin-left: 2px; margin-bottom:-5px;" frameborder="0" scrolling="0" width="91px" height="20px" src="https://ghbtns.com/github-btn.html?user=V-Vincen&repo=V-Vincen.github.io&type=star&count=true"></iframe>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a id="rocket" href="#top" class=""></a>
+
+
+  <!-- jQuery -->
+  <script type="text/javascript" src="/js/jquery.min.js"></script>
+  <!-- Bootstrap Core JavaScript -->
+  <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+  <!-- Custom Theme JavaScript -->
+  <script type="text/javascript" src="/js/hux-blog.min.js"></script>
+  <!-- catalog -->
+  <script async type="text/javascript" src="/js/catalog.js"></script>
+  <!-- totop(rocket) -->
+  <script async type="text/javascript" src="/js/totop.js"></script>
+
+  
+    <!-- Scroll start -->
+    <script async="async" type="text/javascript" src="/js/scroll.js"></script>
+    <!-- Scroll end -->
+  
+
+  
+    <!-- LangSelect start -->
+    <script type="text/javascript" src="/js/langselect.js"></script>
+    <!-- LangSelect end -->
+  
+
+  
+
+  
+    <!-- ribbon -->
+    <script type="text/javascript" src="/js/ribbonDynamic.js"></script>
+  
+
+  
+
+
+
+
+
+
+  <!-- viewer start -->
+  <!-- viewer start (Picture preview) -->
+  
+    <script async="async" type="text/javascript" src="/js/viewer/viewer.min.js"></script>
+    <script async="async" type="text/javascript" src="/js/viewer/pic-viewer.js"></script>
+  
+
+  <!-- viewer end -->
+
+
+<script>
+  // async load function
+  function async (u, c) {
+    var d = document,
+      t = 'script',
+      o = d.createElement(t),
+      s = d.getElementsByTagName(t)[0];
+    o.src = u;
+    if (c) {
+      o.addEventListener('load', function (e) {
+        c(null, e);
+      }, false);
+    }
+    s.parentNode.insertBefore(o, s);
+  }
+
+  // fastClick.js
+  async ("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function () {
+    var $nav = document.querySelector("nav");
+    if ($nav)
+      FastClick.attach($nav);
+    }
+  )
+</script>
+
+<!-- Because of the native support for backtick-style fenced code blocks right within the Markdown is landed in Github Pages, From V1.6, There is no need for Highlight.js, so Huxblog drops it officially. -
+https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0 - https://help.github.com/articles/creating-and-highlighting-code-blocks/ -->
+<!-- <script> async ("http://cdn.bootcss.com/highlight.js/8.6/highlight.min.js", function () { hljs.initHighlightingOnLoad(); }) </script> <link href="http://cdn.bootcss.com/highlight.js/8.6/styles/github.min.css" rel="stylesheet"> -->
+
+<!-- jquery.tagcloud.js -->
+<!-- <script> // only load tagcloud.js in tag.html if ($('#tag_cloud').length !== 0) { async ("https://blog.vesperon.online/js/jquery.tagcloud.js", function () { $.fn.tagcloud.defaults = { // size: { start: 1, end: 1, unit: 'em' }, color: {
+start: '#bbbbee', end: '#0085a1' } }; $('#tag_cloud a').tagcloud(); }) } </script> -->
+
+
+<!-- 访问量计数：Cloudflare Worker + D1（自建，数据完全自有） -->
+<script>
+(function () {
+  var API = 'https://vesperon-hits.vesperon1145.workers.dev'.replace(/\/+$/, '');
+  if (!API) return;
+
+  var rawPath = 'cn/linear-algebra-notes/';
+  var pagePath = '/' + rawPath.replace(/index\.html$/, '').replace(/^\/+/, '');
+
+  fetch(API + '/hit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ page: pagePath })
+  }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    function set(id, v) {
+      var el = document.getElementById(id);
+      if (el && v != null) el.textContent = Number(v).toLocaleString();
+    }
+    set('vc_site_pv', d.site && d.site.pv);
+    set('vc_site_uv', d.site && d.site.uv);
+    set('vc_post_pv', d.page && d.page.pv);
+    var w1 = document.getElementById('visitor-widget');
+    if (w1) w1.style.display = '';
+    var w2 = document.getElementById('vc_post_pv_wrap');
+    if (w2) w2.style.display = '';
+  }).catch(function (e) {
+    console.warn('[visitor counter]', e);
+  });
+})();
+</script>
+
+
+
+		<!-- Search -->
+		
+		<div class="popup search-popup local-search-popup">
+  <span class="popup-btn-close">
+    ESC
+  </span>
+  <div class="container">
+    <div class="row">
+      <!-- <div class="col-md-9 col-md-offset-1"> -->
+      <div class="col-lg-9 col-lg-offset-1 col-md-10 col-md-offset-1 local-search-content">
+
+        <div class="local-search-header clearfix">
+
+          <div class="local-search-input-wrapper">
+            <span class="search-icon">
+              <i class="fa fa-search fa-lg" style="margin: 25px 10px 25px 20px;"></i>
+            </span>
+            <input autocomplete="off" placeholder="搜索..." type="text" id="local-search-input">
+          </div>
+        </div>
+        <div id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    <script src="/js/ziploader.js"></script>
+  
+  <script>
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.json";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    // monitor main search box;
+    var onPopupClose = function (e) {
+      $('.popup').fadeOut(300);
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $('.popup').fadeIn(300);
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+    // get search zip version
+    $.get('/searchVersion.json?t=' + (+new Date()), function (res) {
+      if (localStorage.getItem('searchVersion') !== res || !localStorage.getItem('searchJson')) {
+        localStorage.setItem('searchVersion', res);
+        initSearchJson();
+      }
+    });
+
+    function initSearchJson() {
+      initLoad(['/search.flv'], {
+        loadOptions: {
+          success: function (obj) {
+            localStorage.setItem('searchJson', obj['search.json']);
+          },
+          error: function (e) {
+            console.error('Unable to load the local search index.', e);
+          }
+        },
+        returnOptions: {
+          'json': TYPE_TEXT
+        },
+        mimeOptions: {
+          'json': 'application/json'
+        }
+      })
+    }
+    // search function;
+    var searchFunc = function (search_id, content_id) {
+      'use strict';
+      var input = document.getElementById(search_id);
+      var resultContent = document.getElementById(content_id);
+      var storedSearchData = localStorage.getItem('searchJson');
+      if (!storedSearchData) {
+        resultContent.innerHTML = '<div id="no-result">Loading search index…</div>';
+        proceedsearch();
+        return;
+      }
+
+      var datas;
+      try {
+        datas = JSON.parse(storedSearchData);
+      } catch (error) {
+        localStorage.removeItem('searchJson');
+        resultContent.innerHTML = '<div id="no-result">Search index could not be loaded. Please try again.</div>';
+        proceedsearch();
+        return;
+      }
+      if (!Array.isArray(datas)) {
+        resultContent.innerHTML = '<div id="no-result">Search index is unavailable.</div>';
+        proceedsearch();
+        return;
+      }
+      isfetched = true;
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>'"]/g, function (character) {
+          return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'})[character];
+        });
+      }
+
+      function safeUrl(value) {
+        try {
+          var url = decodeURIComponent(value || '');
+          return /^(?:https?:)?\/\//i.test(url) || /^(?:\/|\.\/|\.\.\/)/.test(url) ? url : '#';
+        } catch (error) {
+          return '#';
+        }
+      }
+      var inputEventFunction = function () {
+        var searchText = input.value.trim().toLowerCase();
+        var keywords = searchText.split(/[\s\-]+/);
+        if (keywords.length > 1) {
+          keywords.push(searchText);
+        }
+        var resultItems = [];
+        if (searchText.length > 0) {
+          // perform local searching
+          datas.forEach(function (data) {
+            var isMatch = false;
+            var hitCount = 0;
+            var searchTextCount = 0;
+            var title = data.title
+              ? data.title.trim()
+              : '';
+            var titleInLowerCase = title.toLowerCase();
+            var content = data.content
+              ? data.content.trim().replace(/<[^>]+>/g, "")
+              : '';
+            var contentInLowerCase = content.toLowerCase();
+            var articleUrl = safeUrl(data.url);
+
+            var date = data.date || '';
+            var dateTime = date.replace(/T/, " ").replace(/.000Z/, "");
+            var imgUrl = data.header_img;
+            
+
+
+            var indexOfTitle = [];
+            var indexOfContent = [];
+            // only match articles with not empty titles
+            keywords.forEach(function (keyword) {
+              function getIndexByWord(word, text, caseSensitive) {
+                var wordLen = word.length;
+                if (wordLen === 0) {
+                  return [];
+                }
+                var startPosition = 0,
+                  position = [],
+                  index = [];
+                if (!caseSensitive) {
+                  text = text.toLowerCase();
+                  word = word.toLowerCase();
+                }
+                while ((position = text.indexOf(word, startPosition)) > -1) {
+                  index.push({position: position, word: word});
+                  startPosition = position + wordLen;
+                }
+                return index;
+              }
+              indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+              indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+            });
+            if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+              isMatch = true;
+              hitCount = indexOfTitle.length + indexOfContent.length;
+            }
+            // show search results
+            if (isMatch) {
+              // sort index by position of keyword
+              [indexOfTitle, indexOfContent].forEach(function (index) {
+                index.sort(function (itemLeft, itemRight) {
+                  if (itemRight.position !== itemLeft.position) {
+                    return itemRight.position - itemLeft.position;
+                  } else {
+                    return itemLeft.word.length - itemRight.word.length;
+                  }
+                });
+              });
+              // merge hits into slices
+              function mergeIntoSlice(text, start, end, index) {
+                var item = index[index.length - 1];
+                var position = item.position;
+                var word = item.word;
+                var hits = [];
+                var searchTextCountInSlice = 0;
+                while (position + word.length <= end && index.length != 0) {
+                  if (word === searchText) {
+                    searchTextCountInSlice++;
+                  }
+                  hits.push({position: position, length: word.length});
+                  var wordEnd = position + word.length;
+                  // move to next position of hit
+                  index.pop();
+                  while (index.length != 0) {
+                    item = index[index.length - 1];
+                    position = item.position;
+                    word = item.word;
+                    if (wordEnd > position) {
+                      index.pop();
+                    } else {
+                      break;
+                    }
+                  }
+                }
+                searchTextCount += searchTextCountInSlice;
+                return {hits: hits, start: start, end: end, searchTextCount: searchTextCountInSlice};
+              }
+              var slicesOfTitle = [];
+              if (indexOfTitle.length != 0) {
+                slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+              }
+              var slicesOfContent = [];
+              while (indexOfContent.length != 0) {
+                var item = indexOfContent[indexOfContent.length - 1];
+                var position = item.position;
+                var word = item.word;
+                // cut out 100 characters
+                var start = position - 20;
+                var end = position + 80;
+                if (start < 0) {
+                  start = 0;
+                }
+                if (end < position + word.length) {
+                  end = position + word.length;
+                }
+                if (end > content.length) {
+                  end = content.length;
+                }
+                slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+              }
+              // sort slices in content by search text's count and hits' count
+              slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                  return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                  return sliceRight.hits.length - sliceLeft.hits.length;
+                } else {
+                  return sliceLeft.start - sliceRight.start;
+                }
+              });
+              // select top N slices in content
+              var upperBound = parseInt('1');
+              if (upperBound >= 0) {
+                slicesOfContent = slicesOfContent.slice(0, upperBound);
+              }
+              // highlight title and content
+              function highlightKeyword(text, slice) {
+                var result = '';
+                var prevEnd = slice.start;
+                slice.hits.forEach(function (hit) {
+                  result += escapeHtml(text.substring(prevEnd, hit.position));
+                  var end = hit.position + hit.length;
+                  result += '<b class="search-keyword">' + escapeHtml(text.substring(hit.position, end)) + '</b>';
+                  prevEnd = end;
+                });
+                result += escapeHtml(text.substring(prevEnd, slice.end));
+                return result;
+              }
+              var resultItem = '';
+
+              // if (slicesOfTitle.length != 0) {   resultItem += "<li><a target='_blank' href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>"; } else {   resultItem += "<li><a target='_blank' href='" +
+              // articleUrl + "' class='search-result-title'>" + title + "</a>"; } slicesOfContent.forEach(function (slice) {   resultItem += "<a target='_blank' href='" + articleUrl + "'><p class=\"search-result\">" + highlightKeyword(content, slice) +
+              // "...</p></a>"; }); resultItem += "</li>";
+
+              if (slicesOfTitle.length != 0) {
+                resultItem += "<a target='_blank' rel='noopener noreferrer' href='" + escapeHtml(articleUrl) + "' class='search-result'><div class='search-result-left'><div class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</div><time class='search-result-date'>" + escapeHtml(dateTime) + "</time>";
+              } else {
+                resultItem += "<a target='_blank' rel='noopener noreferrer' href='" + escapeHtml(articleUrl) + "' class='search-result'><div class='search-result-left'><div class='search-result-title'>" + escapeHtml(title) + "</div><time class='search-result-date'>" + escapeHtml(dateTime) + "</time>";
+              }
+              slicesOfContent.forEach(function (slice) {
+                resultItem += "<p class=\"search-result-content\">" + highlightKeyword(content, slice) + "...</p>";
+              });
+              resultItem += "</div><div class='search-result-right'><img class='media-image' src='" + escapeHtml(safeUrl(imgUrl)) + "' width='64' height='48' alt=''></div></a>";
+
+              resultItems.push({item: resultItem, searchTextCount: searchTextCount, hitCount: hitCount, id: resultItems.length});
+            }
+          })
+        };
+
+        if (keywords.length === 1 && keywords[0] === "") {
+          resultContent.innerHTML = '<div id="no-result"></div>'
+        } else if (resultItems.length === 0) {
+          resultContent.innerHTML = '<div id="no-result"></div>'
+        } else {
+          resultItems.sort(function (resultLeft, resultRight) {
+            if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+              return resultRight.searchTextCount - resultLeft.searchTextCount;
+            } else if (resultLeft.hitCount !== resultRight.hitCount) {
+              return resultRight.hitCount - resultLeft.hitCount;
+            } else {
+              return resultRight.id - resultLeft.id;
+            }
+          });
+          var searchResultList = '<div class=\"search-result-list\">';
+          resultItems.forEach(function (result) {
+            searchResultList += result.item;
+          })
+          searchResultList += "</div>";
+          resultContent.innerHTML = searchResultList;
+        }
+      }
+      if ('auto' === 'auto') {
+        input.addEventListener('input', inputEventFunction);
+      } else {
+        $('.search-icon').click(inputEventFunction);
+        input.addEventListener('keypress', function (event) {
+          if (event.keyCode === 13) {
+            inputEventFunction();
+          }
+        });
+      }
+      // remove loading animation
+      $('body').css('overflow', '');
+      proceedsearch();
+    }
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function (e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc('local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function (e) {
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 && $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+
+    document.addEventListener('mouseup', (e) => {
+      var _con = document.querySelector(".local-search-content");
+      if (_con) {
+        if (!_con.contains(e.target)) {
+          onPopupClose();
+        }
+      }
+    });
+  </script>
+
+
+		
+	</body>
+</html>
